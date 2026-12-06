@@ -4,9 +4,10 @@ import { useData, useRoute } from 'vitepress'
 import { useI18n } from '../i18n/index.js'
 import LanguageSwitch from './LanguageSwitch.vue'
 
-const { isDark, frontmatter } = useData()
+const { isDark, frontmatter, lang } = useData()
 const route = useRoute()
 const { t } = useI18n()
+const isEnglish = computed(() => lang.value === 'en-US' || (route.path || '').startsWith('/en/'))
 
 /**
  * 顶栏导航：**顶端透明、滚动后右侧浮出一颗胶囊**（左=品牌，右=导航与工具）。
@@ -27,7 +28,7 @@ const { t } = useI18n()
  * （品牌标始终不给底）—— 做法与取舍见 <style>。
  *
  * 语言开关只在存在互译版本的页面出现（两处引用都带 `v-if="isTranslatedPage"`）：
- * 目前落地页（`/` ↔ `/en/`）与快速上手（`/start` ↔ `/en/start`）有中英文互译，
+ * 目前落地页（`/` ↔ `/en/`）、快速上手（`/start` ↔ `/en/start`）与用户指南总览（`/user-guide/` ↔ `/en/user-guide/`）有中英文互译，
  * 其余文档页仍为中文，避免给一个「切了语言但正在读的页没了」的开关。
  *
  * 导航数据、工具栏是两个变体，改一边不会牵动另一边。
@@ -39,11 +40,13 @@ const { t } = useI18n()
  */
 const isLanding = computed(() => frontmatter.value?.layout === 'home')
 
-const TRANSLATED_ROUTES = new Set(['/', '/en/', '/start', '/en/start'])
+const TRANSLATED_ROUTES = new Set(['/', '/en/', '/start', '/en/start', '/user-guide/', '/en/user-guide/'])
 
 const normalizeTranslatedPath = (p) => {
   const clean = (p || '/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')
   if (clean === '/en') return '/en/'
+  if (clean === '/user-guide' || clean === '/user-guide/') return '/user-guide/'
+  if (clean === '/en/user-guide' || clean === '/en/user-guide/') return '/en/user-guide/'
   if (clean !== '/' && clean !== '/en/' && clean.endsWith('/')) return clean.slice(0, -1)
   return clean || '/'
 }
@@ -59,7 +62,7 @@ const downloadHref = computed(() => t('links.download'))
  * 新增语言不需要动这里，只要在 messages/<lang>.js 里补 nav.landing / nav.docPage。
  */
 const NAV_DOCS = [
-  { key: 'docs', href: '/what-is-deepstudent', match: ['/what-is-deepstudent', '/start', '/en/start', '/user-guide', '/guide', '/about', '/developers'] },
+  { key: 'docs', href: '/what-is-deepstudent', enHref: '/en/user-guide/', match: ['/what-is-deepstudent', '/start', '/en/start', '/user-guide', '/en/user-guide', '/guide', '/about', '/developers'] },
   { key: 'roadmap', href: '/timeline', match: ['/timeline'] },
   { key: 'qa', href: '/A-Q', match: ['/A-Q'] },
   { key: 'support', hrefKey: 'links.support', match: ['/support'] },
@@ -67,10 +70,10 @@ const NAV_DOCS = [
 
 /**
  * 落地页导航：只留两个出口（不出现页内锚点、路线图、QA）。
- * 支持页只有中文，地址跟着语言走（i18n 的 links.support），英文页去 GitHub Discussions。
+ * 英文页的文档出口指向英文用户指南（/en/user-guide/），支持页走 GitHub Discussions。
  */
 const NAV_LANDING = [
-  { key: 'docs', href: '/what-is-deepstudent' },
+  { key: 'docs', href: '/what-is-deepstudent', enHref: '/en/user-guide/' },
   { key: 'support', hrefKey: 'links.support' },
 ]
 
@@ -79,7 +82,7 @@ const links = computed(() => {
   const table = isLanding.value ? NAV_LANDING : NAV_DOCS
   return table.map((link) => ({
     ...link,
-    href: link.hrefKey ? t(link.hrefKey) : link.href,
+    href: link.hrefKey ? t(link.hrefKey) : (isEnglish.value && link.enHref ? link.enHref : link.href),
     text: t(`nav.${variant}.${link.key}`)
   }))
 })
@@ -266,7 +269,7 @@ onUnmounted(() => {
           </template>
 
           <!--
-            语言开关只在有互译版本的页面出现（`/` ↔ `/en/`、`/start` ↔ `/en/start`），
+            语言开关只在有互译版本的页面出现（`/` ↔ `/en/`、`/start` ↔ `/en/start`、`/user-guide/` ↔ `/en/user-guide/`），
             其余仍只有中文的文档页隐藏该控件，避免切语言后跳离当前阅读页。
           -->
           <LanguageSwitch v-if="isTranslatedPage" bare />

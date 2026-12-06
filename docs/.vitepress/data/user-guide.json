@@ -2,9 +2,9 @@
   "source": {
     "repo": "helixnow/deep-student",
     "path": "docs/user-guide",
-    "commit": "7e8958a1e3383cd11984efb4a54152fd56298a99",
-    "dirty": false,
-    "syncedAt": "2026-11-28T03:56:21.585Z"
+    "commit": "f5db15509c122a5f1ab1223f5750092c7098321e",
+    "dirty": true,
+    "syncedAt": "2026-12-06T03:37:18.436Z"
   },
   "pages": [
     {

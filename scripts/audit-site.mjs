@@ -9,7 +9,8 @@ const DEFAULT_DIST = resolve('docs/.vitepress/dist')
 const DEFAULT_SITE = 'https://deepstudent.cn/'
 const TRANSLATED_HTML_PAIRS = [
   ['index.html', 'en/index.html'],
-  ['start.html', 'en/start.html']
+  ['start.html', 'en/start.html'],
+  ['user-guide/index.html', 'en/user-guide/index.html']
 ]
 const TRANSLATED_HTML_FILES = new Set(TRANSLATED_HTML_PAIRS.flat())
 const MERMAID_CHUNK = /(?:mermaid|flowDiagram|flowchart|mindmap|timeline|gantt|sequenceDiagram|classDiagram|stateDiagram|erDiagram|pieDiagram|infoDiagram|journey|quadrant|sankey|xychart|blockDiagram|packet|c4Diagram|architecture|requirementDiagram|kanban|gitGraph|elk)/i
@@ -235,9 +236,12 @@ export async function auditSite({ dist = DEFAULT_DIST, site = DEFAULT_SITE } = {
   for (const file of machineFiles) {
     if (/^(?:plans|perf|internal)\//.test(file)) fail('internal-machine-page', file, 'Internal material is published.')
     const content = await readFile(resolve(dist, file), 'utf8')
-    // Ignore code examples; unrendered Vue components in the surrounding prose are not useful machine content.
-    const prose = content.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\s*$/gm, '')
-    const source = prose.match(/<(?:[A-Z][A-Za-z0-9]*|script|style)\b[^>]*>|\{\{\s*(?:t\(|tm\(|[\w.]+\s*\}\})/)
+    // Ignore code examples (fenced blocks, inline backticks, and <code> elements); unrendered Vue components in the surrounding prose are not useful machine content.
+    const prose = content
+      .replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1\s*$/gm, '')
+      .replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, '')
+      .replace(/`[^`\n]+`/g, '')
+    const source = prose.match(/<(?:[A-Z][A-Za-z0-9]*|script|style)\b[^>]*>|\{\{\s*(?:t\(|tm\(|(?!FrontSide\s*\}\})[\w.]+\s*\}\})/)
     if (source) fail('source-component-leak', file, source[0])
     if (/(?:https?:\/\/[^\s)'"<>]+)?\/(?:plans|perf|internal)\//.test(prose)) {
       fail('internal-content-reference', file, 'Internal planning/benchmark paths appear in machine-readable content.')

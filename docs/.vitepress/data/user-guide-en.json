@@ -1,0 +1,77 @@
+{
+  "source": {
+    "repo": "helixnow/deep-student",
+    "path": "docs/user-guide/en",
+    "commit": "f5db15509c122a5f1ab1223f5750092c7098321e",
+    "dirty": true,
+    "syncedAt": "2026-12-06T03:37:18.437Z"
+  },
+  "pages": [
+    {
+      "file": "README.md",
+      "path": "/en/user-guide/",
+      "title": "User Guide Overview"
+    },
+    {
+      "file": "01-quickstart.md",
+      "path": "/en/user-guide/quickstart",
+      "title": "01 · Quickstart & 3-Min Workflows"
+    },
+    {
+      "file": "02-chat-and-memory-v2.md",
+      "path": "/en/user-guide/chat-and-memory-v2",
+      "title": "02 · AI Chat, Study Spaces & Memory v2"
+    },
+    {
+      "file": "03-pdf-notes-media-study-loop.md",
+      "path": "/en/user-guide/pdf-notes-media-study-loop",
+      "title": "03 · PDF, Notes, Lectures & Translation"
+    },
+    {
+      "file": "04-flashcards-exams-fsrs.md",
+      "path": "/en/user-guide/flashcards-exams-fsrs",
+      "title": "04 · Flashcards, FSRS-6 & Question Sets"
+    },
+    {
+      "file": "05-plugins-v2-and-safe-mode.md",
+      "path": "/en/user-guide/plugins-v2-and-safe-mode",
+      "title": "05 · Plugins v2, Study Packs & Safe Mode"
+    },
+    {
+      "file": "06-sync-backup-mobile-webui.md",
+      "path": "/en/user-guide/sync-backup-mobile-webui",
+      "title": "06 · Backups, Sync, Mobile & WebUI/PWA"
+    }
+  ],
+  "groups": [
+    {
+      "text": "English User Guide",
+      "items": [
+        {
+          "text": "01 · Quickstart & 3-Min Workflows",
+          "link": "/en/user-guide/quickstart"
+        },
+        {
+          "text": "02 · AI Chat, Study Spaces & Memory v2",
+          "link": "/en/user-guide/chat-and-memory-v2"
+        },
+        {
+          "text": "03 · PDF, Notes, Lectures & Translation",
+          "link": "/en/user-guide/pdf-notes-media-study-loop"
+        },
+        {
+          "text": "04 · Flashcards, FSRS-6 & Question Sets",
+          "link": "/en/user-guide/flashcards-exams-fsrs"
+        },
+        {
+          "text": "05 · Plugins v2, Study Packs & Safe Mode",
+          "link": "/en/user-guide/plugins-v2-and-safe-mode"
+        },
+        {
+          "text": "06 · Backups, Sync, Mobile & WebUI/PWA",
+          "link": "/en/user-guide/sync-backup-mobile-webui"
+        }
+      ]
+    }
+  ]
+}

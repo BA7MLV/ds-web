@@ -132,7 +132,7 @@ export default {
         'android-arm64': 'Android · ARM64'
       },
       quickStart: '快速上手',
-      note: '免费开源（AGPL-3.0）· 无需注册 · 欢迎弹窗 1 分钟一键配好模型，也可免密钥用本机模型 · 数据存本机'
+      note: '免费开源（AGPL-3.0）· 无需注册 · 一键配好或导入 CC Switch / Claude Code 等配置 · 数据存本机'
     },
 
     /**
@@ -182,8 +182,8 @@ export default {
           desc: '操作按执行档位与风险分级审批，关键步骤先确认再执行；支持学习桌面紧急断电、笔记改动 Diff 审阅与对话回合回退。'
         },
         {
-          title: '懂你，可扩展',
-          desc: '记住你的薄弱点与学习习惯；内置 58 个技能与 15 家模型服务，支持 MCP，并可在 AI 插件工坊热加载专属扩展。'
+          title: '懂你，可扩展，协同本地 CLI',
+          desc: 'Memory v2 区分固定规则与学习者画像并标注引用；内置 59 个技能、15 家模型商与 MCP，桌面端可直呼 Claude Code / Codex / OpenCode 等本地 CLI，支持 .dspack 学习包与插件工坊。'
         }
       ]
     },
@@ -365,8 +365,8 @@ export default {
       secondaryLink: '/user-guide/webui-pwa',
       items: [
         {
-          title: 'AI 插件工坊',
-          desc: '用自然语言描述想要的小应用、选区按钮或 AI 工具，系统自动编译、隔离试装并一键热加载，随时可回滚或导出分享。'
+          title: '零代码 .dspack 与 AI 插件工坊',
+          desc: '支持零代码 .dspack 学习包共享量表与工作流；也可在插件工坊用自然语言生成小应用或 AI 工具，自动编译、试装并一键热加载。'
         },
         {
           title: '透明权限与安全模式',
@@ -399,11 +399,11 @@ export default {
         { icon: 'essay', name: '作文批改', desc: '高考、雅思、考研等作文多维评分，原文标注、逐句润色、参考范文。', link: '/user-guide/essay' },
         { icon: 'taskDashboard', name: 'Anki 制卡', desc: '一句话将 PDF、图片与笔记制成卡片，可导出 APKG 或同步到 Anki。', link: '/user-guide/anki' },
         { icon: 'flashcards', name: '闪卡', desc: '复习、制卡与模板集中在一处，内置 FSRS-6 间隔重复，无需安装 Anki 即可每日复习。', link: '/user-guide/flashcards' },
-        { icon: 'pluginWorkshop', name: '插件工坊', desc: '用自然语言生成小应用、选区按钮或 AI 新工具，自动试装热加载，随时回滚或导出。', link: '/user-guide/plugin-workshop' },
+        { icon: 'pluginWorkshop', name: '插件工坊', desc: '导入零代码 .dspack 学习包，或用自然语言生成并热加载 .dstuplugin 扩展，随时回滚或导出。', link: '/user-guide/plugin-workshop' },
         { icon: 'todo', name: '待办', desc: '一句话添加任务，支持四象限、子任务、提醒与定时自动化。', link: '/user-guide/productivity' },
         { icon: 'pomodoro', name: '番茄钟', desc: '提供严格模式、环境音与置顶小窗，专注时长与趋势以图表呈现。', link: '/user-guide/productivity' },
-        { icon: 'skills', name: '技能管理', desc: '管理内置与自定义技能，经 MCP 接入外部工具，并可衔接 AI 插件工坊扩展更多能力。', link: '/user-guide/skills-mcp' },
-        { icon: 'settings', name: '设置', desc: '接入 15 家模型服务或本地模型，支持一键 API Key 自动配置，并可按功能分别指定模型。', link: '/user-guide/models' }
+        { icon: 'skills', name: '技能管理', desc: '管理 59 个内置技能与自定义技能，经 MCP 接入外部工具，桌面端支持本地编程 CLI 协同。', link: '/user-guide/skills-mcp' },
+        { icon: 'settings', name: '设置', desc: '接入 15 家模型商或本地模型，支持一键配置及从 CC Switch / Magpie / OpenCode / Claude Code / Codex 导入。', link: '/user-guide/models' }
       ],
       more: '还有：',
       extras: [
@@ -424,7 +424,7 @@ export default {
       items: [
         {
           title: '本机存储',
-          desc: '无需注册账号，资料、笔记和聊天记录默认保存在本机，可通过「设置 → 数据与系统 → 数据治理」备份和迁移。'
+          desc: '无需注册账号，资料、笔记和聊天记录默认保存在本机，可通过「设置 → 数据治理与同步」备份和迁移。'
         },
         {
           title: '数据离开本机',
@@ -455,7 +455,7 @@ export default {
       items: [
         {
           q: 'DeepStudent 收费吗？怎么配 AI 模型？',
-          a: '软件免费开源（AGPL-3.0-or-later），无需注册账号。首次启动在欢迎弹窗填入 API Key 即可 1 分钟一键自动配置，内置 15 家模型服务商，费用直接支付给服务商；也可免密钥接入 Ollama 等本机模型。'
+          a: '软件免费开源（AGPL-3.0-or-later），无需注册账号。首次启动粘贴 API Key 即可 1 分钟自动配置 15 家预置模型商，也支持从 CC Switch / Magpie / OpenCode / Claude Code / Codex 一键导入，或免密钥接入 Ollama 等本机模型。'
         },
         {
           q: '数据会上传到云端吗？',
@@ -463,7 +463,7 @@ export default {
         },
         {
           q: '我的数据保存在哪里？',
-          a: 'macOS 在 ~/Library/Application Support/com.deepstudent.app/，Windows 在 %APPDATA%\\com.deepstudent.app\\，Linux 在 ~/.local/share/com.deepstudent.app/。备份建议走「设置 → 数据与系统 → 数据治理」导出，不要手动拷贝目录。'
+          a: 'macOS 在 ~/Library/Application Support/com.deepstudent.app/，Windows 在 %APPDATA%\\com.deepstudent.app\\，Linux 在 ~/.local/share/com.deepstudent.app/。备份建议走「设置 → 数据治理与同步」导出，每次恢复前也会自动生成安全快照。'
         },
         {
           q: '支持哪些平台？',
@@ -471,11 +471,11 @@ export default {
         },
         {
           q: '从 0.11.x 升级到 0.20.x 数据会丢吗？',
-          a: '不会。新版本会原地挂载原有的 SQLite 与 LanceDB 数据、自动迁移配置并保留已装插件；不过跨大版本升级前仍建议先在「设置 → 数据与系统 → 数据治理」导出一份备份。'
+          a: '不会。新版本会原地挂载原有的 SQLite 与 LanceDB 数据、自动迁移配置并保留已装插件；不过跨大版本升级前仍建议先在「设置 → 数据治理与同步」导出一份备份。'
         },
         {
           q: 'macOS 提示「已损坏，无法打开」怎么办？',
-          a: '正式发布包已通过 Apple 签名与公证，通常不会触发拦截。仅安装未公证预览版或自构建包遇到此提示时，在终端执行 sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app" 即可；应用名包含空格，引号不可省略，路径不同请替换为实际路径。'
+          a: '这是 macOS 对未公证或临时签名应用的隔离提示。在终端执行 sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app" 后重新打开即可；应用名包含空格，引号不可省略，路径不同请替换为实际路径。'
         }
       ]
     },

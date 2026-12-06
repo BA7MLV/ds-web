@@ -40,7 +40,7 @@ const publishedAt = formatDate(release?.publishedAt)
 
 1. 下载 `.dmg` 文件
 2. 双击打开，把 DeepStudent 拖进「应用程序」文件夹
-3. 正式发布包已通过 Apple 签名与公证；如果运行未公证构建时提示「已损坏」或「无法验证开发者」，在「终端」里执行下面这行，输入开机密码后重新打开：
+3. 如打开时遇到 macOS 提示「已损坏，无法打开」或「无法验证开发者」（常见于临时签名构建或自构建包），在「终端」里执行下面这行，输入开机密码后重新打开：
 
 <CopyLine command='sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app"' />
 
@@ -72,7 +72,7 @@ const publishedAt = formatDate(release?.publishedAt)
 2. 把一份 PDF 教材或笔记拖进**资源库**
 3. 在**对话**里引用这份资料，试着问一个问题或让它生成一张思维导图
 
-## 进阶方式：自托管 WebUI & PWA / 预览版
+## 进阶方式：自托管 WebUI & PWA / 跨版本升级
 
 - **WebUI & PWA（自托管，可选）**：桌面与手机用户直接装上面的安装包即可；如果你想在自己的电脑、NAS 或服务器上部署，再用任意浏览器或手机主屏幕以 PWA 方式访问，只需 **Node.js 24+** 并运行：
 
@@ -80,12 +80,12 @@ const publishedAt = formatDate(release?.publishedAt)
 
   生产构建、访问令牌、反向代理与 PWA 安装步骤见 [WebUI 与 PWA 自托管指南](/user-guide/webui-pwa)。
 
-- **v0.20 预发布版与升级说明**：想提前体验 `v0.20.x` 新架构（AI 插件工坊、生成式 UI、Sync V5 等）可在 [GitHub Releases](https://github.com/helixnow/deep-student/releases) 下载对应预发布版。从 `0.11.x` 升级时，原有 SQLite 与 LanceDB 数据目录会原地挂载并自动迁移配置（跨大版本升级前建议先导出一次备份）。
+- **从 `0.11.x` 升级至 `v0.20.x`**：`v0.20.x` 现为正式主线版本（Electron / Cordis 架构）。从旧版 `0.11.x` 升级时，原有 SQLite 与 LanceDB 数据目录会原地挂载并自动迁移配置；恢复备份前系统也会自动创建安全快照，跨大版本升级前仍建议先导出一次备份。
 
 ## 系统要求
 
 <ul class="dl-notes">
-  <li class="dl-notes__item"><strong>macOS</strong> —— macOS 13.0 及以上，Apple Silicon 与 Intel 均可（正式发布包经 Apple 签名与公证）。</li>
+  <li class="dl-notes__item"><strong>macOS</strong> —— macOS 13.0 及以上，Apple Silicon 与 Intel 均可。</li>
   <li class="dl-notes__item"><strong>Windows</strong> —— Windows 10（64 位）及以上（v0.20 起不再依赖系统 WebView2 Runtime）。</li>
   <li class="dl-notes__item"><strong>Linux</strong> —— 64 位 x86_64 现代发行版（v0.20 起内置 Electron 运行时，不再需要 WebKitGTK 4.1）。</li>
   <li class="dl-notes__item"><strong>Android</strong> —— Android 7.0（API 24）及以上 ARM64 设备。</li>

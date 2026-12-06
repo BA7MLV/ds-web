@@ -4,8 +4,9 @@
  * Keys mirror zh-CN.js one-to-one; anything missing here falls back to Chinese.
  * Entries carrying href / match / link / img are routing and asset data — when
  * translating, only text / title / desc / alt normally need to change.
- * Docs pages are still Chinese-only, so links into the docs point at the Chinese
- * documentation and say "(Chinese)"; download and support go to GitHub (see `links`).
+ * Home, Quick Start (`/en/start`) and the 6-chapter English User Guide (`/en/user-guide/`)
+ * are available in English; full 21-chapter reference docs remain Chinese-only and
+ * say "(Chinese)"; download and support go to GitHub (see `links`).
  *
  * House style for this page: one idea per sentence, main clause first, keep each
  * block to about two lines so it can be skimmed.
@@ -13,13 +14,13 @@
 export default {
   nav: {
     landing: {
-      docs: 'Docs (Chinese)',
+      docs: 'User Guide',
       support: 'Support'
     },
     docPage: {
-      docs: 'Docs',
-      roadmap: 'Roadmap',
-      qa: 'QA',
+      docs: 'User Guide',
+      roadmap: 'Roadmap (ZH)',
+      qa: 'QA (ZH)',
       support: 'Support'
     },
     download: 'Download',
@@ -31,9 +32,9 @@ export default {
   },
 
   /**
-   * Home and Quick Start have English pages (`/en/`, `/en/start`). Download and support
-   * remain Chinese-only, so English visitors go to GitHub Releases and Discussions instead.
-   * User-guide chapters have no English counterpart yet and say "(Chinese)" in their labels.
+   * Home, Quick Start (`/en/start`) and the 6-chapter English User Guide (`/en/user-guide/`)
+   * have English pages. Download and support remain Chinese-only, so English visitors go to
+   * GitHub Releases and Discussions instead.
    */
   links: {
     home: '/en/',
@@ -126,7 +127,7 @@ export default {
         'android-arm64': 'Android · ARM64'
       },
       quickStart: 'Quick start',
-      note: 'Free & open source (AGPL-3.0) · No sign-up · 1-minute API key setup or local Ollama · Data stays on your device'
+      note: 'Free & open source (AGPL-3.0) · No sign-up · 1-minute API setup or import from CC Switch / Claude Code / Codex · Data stays local'
     },
 
     /**
@@ -172,8 +173,8 @@ export default {
           desc: 'Actions are approved by execution tier and risk level before running; supports a Study Desktop emergency kill switch, diff review for note edits and per-turn conversation rollback.'
         },
         {
-          title: 'Knows you, grows with you',
-          desc: 'Remembers your weak spots and study habits; 58 built-in skills, 15 model providers, MCP support and the AI Plugin Workshop for hot-loadable extensions.'
+          title: 'Knows you, extensible, works with local CLIs',
+          desc: 'Memory v2 separates standing rules from your learner profile with per-reply citations; 59 skills, 15 providers, MCP, desktop Claude Code / Codex / OpenCode CLI mesh, .dspack Study Packs and Plugin Workshop.'
         }
       ]
     },
@@ -249,11 +250,11 @@ export default {
         {
           tab: 'Mind maps',
           title: 'Mind maps',
-          lead: 'Organise knowledge into structure.',
+          lead: 'Organize knowledge into structure.',
           desc: 'Generate a full knowledge structure from one sentence and edit it as you chat; recitation mode hides the key points so you can test yourself.',
           link: '/user-guide/mindmap',
           art: 'mindmap',
-          alt: 'Screenshot of a mind map: “Data-parallel training” branching into optimisation, the basic paradigm and the cost of synchronisation'
+          alt: 'Screenshot of a mind map: “Data-parallel training” branching into optimization, the basic paradigm and the cost of synchronization'
         },
         {
           tab: 'Practice',
@@ -298,8 +299,8 @@ export default {
     mobile: {
       title: 'Organize on your computer,\nkeep going on your phone.',
       lede: 'The Android app is the same app with a one-handed drawer layout, so you can ask questions, look things up and review flashcards between classes or on the go.',
-      more: 'Learn about the mobile app (Chinese)',
-      link: '/user-guide/mobile',
+      more: 'Learn about the mobile app',
+      link: '/en/user-guide/sync-backup-mobile-webui',
       frameTitle: 'Live demo of the DeepStudent Android interface',
       items: [
         {
@@ -321,8 +322,8 @@ export default {
     media: {
       title: 'Lectures and talks,\nstudied with you.',
       lede: 'Import local audio and video, or paste a Bilibili link, to get timestamped subtitles. Questions, handouts and practice all draw on them and lead back to the exact moment.',
-      more: 'Learn about Media (Chinese)',
-      link: '/user-guide/media',
+      more: 'Learn about Media',
+      link: '/en/user-guide/pdf-notes-media-study-loop',
       posterAlt: 'Screenshot of Media: course-grouped online lectures and local recordings with subtitle status, watch progress and linked flashcards and questions',
       items: [
         {
@@ -348,14 +349,14 @@ export default {
     extend: {
       title: 'Need a custom study tool?\nBuild one in a sentence.',
       lede: 'With the built-in AI Plugin Workshop and self-hosted WebUI, you can hot-load extensions tailored to your subjects and keep studying from any browser or phone home screen.',
-      more: 'Learn about AI Plugin Workshop (Chinese)',
-      link: '/user-guide/plugin-workshop',
-      secondaryMore: 'Learn about WebUI & PWA (Chinese)',
-      secondaryLink: '/user-guide/webui-pwa',
+      more: 'Learn about AI Plugin Workshop',
+      link: '/en/user-guide/plugins-v2-and-safe-mode',
+      secondaryMore: 'Learn about WebUI & PWA',
+      secondaryLink: '/en/user-guide/sync-backup-mobile-webui',
       items: [
         {
-          title: 'AI Plugin Workshop',
-          desc: 'Describe a mini app, selection button or AI tool in plain language; the system compiles, tests it in isolation and hot-loads it in one click, with rollback and export anytime.'
+          title: 'Zero-code .dspack & AI Plugin Workshop',
+          desc: 'Share zero-code .dspack Study Packs for rubrics and workflows, or describe a mini app or AI tool in plain language to compile, test and hot-load in one click.'
         },
         {
           title: 'Clear permissions and safe mode',
@@ -388,11 +389,11 @@ export default {
         { icon: 'essay', name: 'Essay Review', desc: 'Scores across several criteria, inline marks, sentence-by-sentence polishing and model essays.', link: '/user-guide/essay' },
         { icon: 'taskDashboard', name: 'Anki Cards', desc: 'Turn PDFs, images and notes into cards with one request; export APKG or sync to Anki.', link: '/user-guide/anki' },
         { icon: 'flashcards', name: 'Flashcards', desc: 'Review, card making and templates in one place, with built-in FSRS-6 spaced repetition so you can review daily without installing Anki.', link: '/user-guide/flashcards' },
-        { icon: 'pluginWorkshop', name: 'Plugin Workshop', desc: 'Generate mini apps, selection buttons or AI tools in plain language, test and hot-load automatically, and roll back or export anytime.', link: '/user-guide/plugin-workshop' },
+        { icon: 'pluginWorkshop', name: 'Plugin Workshop', desc: 'Import zero-code .dspack Study Packs or generate and hot-load .dstuplugin extensions in plain language, with rollback and export.', link: '/user-guide/plugin-workshop' },
         { icon: 'todo', name: 'Todo', desc: 'Add tasks in plain words; quadrants, subtasks, reminders and scheduled automations.', link: '/user-guide/productivity' },
         { icon: 'pomodoro', name: 'Pomodoro', desc: 'Strict mode, ambient sounds, a floating mini timer, and charts of your focus time and trends.', link: '/user-guide/productivity' },
-        { icon: 'skills', name: 'Skills', desc: 'Manage built-in and custom skills, connect external tools over MCP, and extend capabilities with the AI Plugin Workshop.', link: '/user-guide/skills-mcp' },
-        { icon: 'settings', name: 'Settings', desc: 'Connect 15 model providers or local models with one-click API key auto-setup, and pick which model each feature uses.', link: '/user-guide/models' }
+        { icon: 'skills', name: 'Skills', desc: 'Manage 59 built-in and custom skills, connect MCP tools, and collaborate with local coding CLIs on Desktop.', link: '/user-guide/skills-mcp' },
+        { icon: 'settings', name: 'Settings', desc: 'Connect 15 providers or local models with one-click setup, or import configs from CC Switch, Magpie, OpenCode, Claude Code and Codex.', link: '/user-guide/models' }
       ],
       more: 'Also (Chinese guides):',
       extras: [
@@ -413,7 +414,7 @@ export default {
       items: [
         {
           title: 'Local storage',
-          desc: 'No sign-up required. Materials, notes and chat history are stored on your machine by default. Use Settings → Data & System → Data governance to back them up or move them to another device.'
+          desc: 'No sign-up required. Materials, notes and chat history are stored on your machine by default. Use Settings → Data Governance & Sync to back them up or move them to another device.'
         },
         {
           title: 'When data leaves your machine',
@@ -444,7 +445,7 @@ export default {
       items: [
         {
           q: 'Is DeepStudent free? How do I set up AI models?',
-          a: 'The software is free and open source (AGPL-3.0-or-later) with no sign-up required. Paste an API key in the welcome dialog for 1-minute auto-setup across 15 built-in providers (you pay the provider directly), or connect a local Ollama model with no key needed.'
+          a: 'The software is free and open source (AGPL-3.0-or-later) with no sign-up required. Paste an API key in the welcome dialog for 1-minute auto-setup across 15 providers, one-click import from CC Switch / Magpie / OpenCode / Claude Code / Codex, or connect a local Ollama model with no key needed.'
         },
         {
           q: 'Does my data get uploaded to the cloud?',
@@ -452,7 +453,7 @@ export default {
         },
         {
           q: 'Where is my data stored?',
-          a: 'macOS: ~/Library/Application Support/com.deepstudent.app/, Windows: %APPDATA%\\com.deepstudent.app\\, Linux: ~/.local/share/com.deepstudent.app/. Export a backup from Settings → Data & System → Data governance rather than copying the directory by hand.'
+          a: 'macOS: ~/Library/Application Support/com.deepstudent.app/, Windows: %APPDATA%\\com.deepstudent.app\\, Linux: ~/.local/share/com.deepstudent.app/. Export a backup from Settings → Data Governance & Sync; a verified safety snapshot is also created automatically before any restore.'
         },
         {
           q: 'Which platforms are supported?',
@@ -460,11 +461,11 @@ export default {
         },
         {
           q: 'Will upgrading from 0.11.x to 0.20.x lose my data?',
-          a: 'No. The new release mounts your existing SQLite and LanceDB data in place, migrates settings automatically and keeps installed plugins. Exporting a backup from Settings → Data & System → Data governance before a major upgrade is still recommended.'
+          a: 'No. The new release mounts your existing SQLite and LanceDB data in place, migrates settings automatically and keeps installed plugins. Exporting a backup from Settings → Data Governance & Sync before a major upgrade is still recommended.'
         },
         {
           q: 'macOS says the app is damaged and cannot be opened. What now?',
-          a: 'Official release builds are Apple-signed and notarized, so this warning normally does not appear. Only if you install an unnotarized preview or self-built app, run sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app" in Terminal — keep the quotes for the space in the app name, and adjust the path if installed elsewhere.'
+          a: 'This is macOS Gatekeeper quarantining an unnotarized or ad-hoc signed build. Run sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app" in Terminal and reopen the app — keep the quotes for the space in the app name, and adjust the path if installed elsewhere.'
         }
       ]
     },

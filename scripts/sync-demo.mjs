@@ -71,7 +71,17 @@ async function fetchBuffer(url, retries = 2) {
   throw lastError
 }
 
+const isRemoteSource = (src) => /^https?:\/\//i.test(src)
+
+async function readSourceBuffer(base, relPath) {
+  if (!isRemoteSource(base)) {
+    return readFile(resolve(base, relPath))
+  }
+  return fetchBuffer(`${base}/${relPath.split('/').map(encodeURIComponent).join('/')}`)
+}
+
 const fetchJson = async (url) => JSON.parse((await fetchBuffer(url)).toString('utf-8'))
+const readSourceJson = async (base, relPath) => JSON.parse((await readSourceBuffer(base, relPath)).toString('utf-8'))
 
 async function readLocalManifest() {
   try {
@@ -109,14 +119,15 @@ async function download(base, remote) {
   await mkdir(TMP_DIR, { recursive: true })
   let bytes = 0
 
+  const originBase = isRemoteSource(base) ? base : 'http://local.demo'
   const one = async (file) => {
-    let body = await fetchBuffer(`${base}/${file.path.split('/').map(encodeURIComponent).join('/')}`)
+    let body = await readSourceBuffer(base, file.path)
     const digest = createHash('sha256').update(body).digest('hex')
     if (digest !== file.sha256) throw new Error(`${file.path} 校验不符（源站文件和清单对不上）`)
     let dest = file.path
     if (ENTRY_RENAMES[file.path]) {
       dest = ENTRY_RENAMES[file.path]
-      body = Buffer.from(pinEntryRefs(body.toString('utf-8'), `${base}/${file.path}`, MOUNT_PATH, `${base}/`), 'utf-8')
+      body = Buffer.from(pinEntryRefs(body.toString('utf-8'), `${originBase}/${file.path}`, MOUNT_PATH, `${originBase}/`), 'utf-8')
     }
     const target = resolve(TMP_DIR, dest)
     if (!target.startsWith(TMP_DIR)) throw new Error(`镜像路径越界：${file.path}`)
@@ -153,7 +164,7 @@ async function main() {
   let remote
   try {
     base = await resolveSource()
-    remote = await fetchJson(`${base}/manifest.json`)
+    remote = await readSourceJson(base, 'manifest.json')
     if (!Array.isArray(remote?.files) || remote.files.length === 0) {
       throw new Error(`${base}/manifest.json 没有文件清单`)
     }

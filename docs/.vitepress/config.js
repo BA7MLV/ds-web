@@ -17,6 +17,7 @@ import {
  * 这里只补官网自己的页面：「开始」里的介绍和下载，以及「帮助」。
  */
 const userGuide = JSON.parse(readFileSync(new URL('./data/user-guide.json', import.meta.url), 'utf-8'))
+const userGuideEn = JSON.parse(readFileSync(new URL('./data/user-guide-en.json', import.meta.url), 'utf-8'))
 
 const guideSidebar = [
   {
@@ -102,8 +103,8 @@ export default defineConfig({
   description: '开源、本地优先的 AI 学习工作台',
   base: '/',
   cleanUrls: true,
-  // 内部工程计划与仓库规范不进入站点与搜索
-  srcExclude: ['plans/**', 'AGENTS.md'],
+  // 内部工程计划、仓库规范与演示镜像内部 README 不进入站点、搜索与 sitemap
+  srcExclude: ['plans/**', 'AGENTS.md', 'public/demo/**'],
   // 生成 /sitemap.xml，供搜索引擎与 AI 爬虫发现全部页面
   sitemap: {
     hostname: SITE_URL
@@ -119,7 +120,7 @@ export default defineConfig({
       // 根级 /llms.txt 使用 docs/public/llms.txt 手写产品版，故关闭插件生成
       llmstxt({
         domain: SITE_ORIGIN,
-        ignoreFiles: ['plans/**', 'AGENTS.md', 'en/**'],
+        ignoreFiles: ['plans/**', 'AGENTS.md', 'en/**', 'public/demo/**'],
         generateLLMsTxt: false,
         injectLLMHint: false,
         title: 'DeepStudent Documentation',
@@ -222,13 +223,15 @@ export default defineConfig({
       lang: 'en-US',
       link: '/en/',
       /*
-       * 英文站目前提供落地页（docs/en/index.md）与快速上手（docs/en/start.md），其余文档正文仍为简体中文。
+       * 英文站提供落地页（docs/en/index.md）、快速上手（docs/en/start.md）与 6 章英文用户指南（docs/en/user-guide/），
+       * 完整 21 章参考文档正文仍为简体中文。
        * 顶栏由 theme/components/SiteNav.vue 按 frontmatter.layout 选变体、文案走
        * theme/i18n/messages/<lang>.js；这里的 nav 喂给 VitePress 自带、被
-       * custom.css 视觉隐藏的 VPNavBar，sidebar 则为 /en/start 等英文文档页提供侧边栏。
+       * custom.css 视觉隐藏的 VPNavBar，sidebar 则为 /en/start 与 /en/user-guide/ 提供英文侧边栏。
        */
       themeConfig: {
         nav: [
+          { text: 'User Guide', link: '/en/user-guide/' },
           { text: 'Quick Start', link: '/en/start' },
           { text: 'Docs (Chinese)', link: '/what-is-deepstudent' },
           { text: 'Support', link: 'https://github.com/helixnow/deep-student/discussions' },
@@ -240,22 +243,30 @@ export default defineConfig({
               text: 'Getting Started',
               collapsed: false,
               items: [
-                { text: 'Quick Start', link: '/en/start' },
                 { text: 'English Home', link: '/en/' },
-                { text: 'Download (GitHub Releases)', link: 'https://github.com/helixnow/deep-student/releases/latest' },
-                { text: 'Support (GitHub Discussions)', link: 'https://github.com/helixnow/deep-student/discussions' }
+                { text: 'Quick Start', link: '/en/start' },
+                { text: 'User Guide Overview', link: '/en/user-guide/' }
               ]
             },
+            ...userGuideEn.groups.map((group) => ({ ...group, collapsed: false })),
             {
               text: 'Full Guides (Chinese)',
               collapsed: false,
               items: [
-                { text: 'User Guide Overview', link: '/user-guide/' },
-                { text: 'Study Desktop', link: '/user-guide/workbench' },
-                { text: 'Models & Providers', link: '/user-guide/models' },
-                { text: 'AI Plugin Workshop', link: '/user-guide/plugin-workshop' },
-                { text: 'WebUI & PWA Self-Hosting', link: '/user-guide/webui-pwa' },
-                { text: 'Architecture & Developers', link: '/developers' }
+                { text: 'User Guide Overview (ZH)', link: '/user-guide/' },
+                { text: 'Study Desktop (ZH)', link: '/user-guide/workbench' },
+                { text: 'Models & Providers (ZH)', link: '/user-guide/models' },
+                { text: 'AI Plugin Workshop (ZH)', link: '/user-guide/plugin-workshop' },
+                { text: 'WebUI & PWA Self-Hosting (ZH)', link: '/user-guide/webui-pwa' },
+                { text: 'Architecture & Developers (ZH)', link: '/developers' }
+              ]
+            },
+            {
+              text: 'Links',
+              collapsed: false,
+              items: [
+                { text: 'Download (GitHub Releases)', link: 'https://github.com/helixnow/deep-student/releases/latest' },
+                { text: 'Support (GitHub Discussions)', link: 'https://github.com/helixnow/deep-student/discussions' }
               ]
             }
           ]

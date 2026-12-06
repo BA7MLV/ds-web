@@ -35,6 +35,15 @@ export default defineConfig([
     },
   },
   {
+    files: ['scripts/gen-demo-posters.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        document: 'readonly',
+      },
+    },
+  },
+  {
     files: ['tests/**/*.{js,mjs}'],
     languageOptions: {
       globals: globals.node,

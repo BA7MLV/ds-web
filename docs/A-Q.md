@@ -11,7 +11,7 @@ description: DeepStudent 常见问题：升级迁移、插件安全模式、WebU
 
 ### macOS 提示「已损坏，无法打开」怎么办？
 
-正式发布包已通过 Apple 签名与公证；如果你下载的是未公证的预览版或自构建包，这是 macOS 对未公证应用的隔离机制，在终端执行以下命令即可：
+这是 macOS 对未公证或临时签名应用的隔离机制（Gatekeeper），在终端执行以下命令清除隔离属性后重新打开即可：
 
 ```bash
 sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app"
@@ -28,7 +28,7 @@ sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app"
 
 ### 从 `0.11.x` 升级到 `0.20.x` 数据会丢吗？
 
-不会。`0.20.x` 会**原地挂载**原有的业务数据目录，直接兼容既有 SQLite 数据库与 LanceDB 向量索引；首次启动时自动迁移旧版 `localStorage` 配置，并保留已安装的用户插件。跨大版本升级前，仍建议先在 **设置 → 数据治理** 做一次完整备份，以防意外。
+不会。`0.20.x` 会**原地挂载**原有的业务数据目录，直接兼容既有 SQLite 数据库与 LanceDB 向量索引；首次启动时自动迁移旧版 `localStorage` 配置，并保留已安装的用户插件。每次执行备份恢复前，系统也会自动生成当前状态的安全快照供无损回退；跨大版本升级前仍建议先在 **设置 → 数据治理与同步** 导出一份备份。
 
 ### 装了插件后打不开 / 闪退怎么办？
 
@@ -47,7 +47,7 @@ sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app"
 
 ### 第一次安装后优先做什么？
 
-1. 首次启动欢迎弹窗支持「**一键 API Key 自动配置**」；也可以随时在 **设置 → 模型服务** 手动填写一家供应商的 API 密钥（详见 [快速上手](start.md)）。
+1. 首次启动欢迎弹窗支持「**一键 API Key 自动配置**」，也支持一键扫描或粘贴导入本机已有的 **CC Switch（含 `ccswitch://` 深链）、Magpie、OpenCode、Claude Code、Codex** 配置；也可随时在 **设置 → 模型服务** 手动配置（详见 [快速上手](start.md)）。
 2. 在 **设置 → 模型分配** 确认对话模型与嵌入模型已配置。
 3. 在「**资源库**」导入一份资料，回到「**对话**」引用它做一次完整问答。
 
@@ -110,11 +110,11 @@ DeepStudent 本地优先，资料、笔记和聊天记录默认保存在本机�
 | Windows | `%APPDATA%\com.deepstudent.app\` |
 | Linux | `~/.local/share/com.deepstudent.app/` |
 
-v0.20 起，Electron 浏览器内核的缓存与会话状态独立存放在同级目录 `com.deepstudent.app.electron` 中，与学习数据隔离。建议通过 **设置 → 数据治理** 定期导出备份，而不是手动拷贝目录。
+v0.20 起，Electron 浏览器内核的缓存与会话状态独立存放在同级目录 `com.deepstudent.app.electron` 中，与学习数据隔离。建议通过 **设置 → 数据治理与同步** 定期导出备份，而不是手动拷贝目录。
 
 ### 云同步提示冲突怎么办？
 
-多端同时修改同一数据时会出现冲突，属正常现象。点击「解决冲突」后通常选「**保留最新**」即可；确定某台设备的修改更重要时，选「保留本地」或「使用云端」。详见 [数据管理与云同步](/user-guide/data-sync)。
+多端同时修改同一数据时会出现记录级冲突，属正常现象。点击「解决冲突」后可按条选择「**保留最新**」「**保留两者**」「保留本地」或「使用云端」，系统不再做危险的整库盲覆。详见 [数据管理与云同步](/user-guide/data-sync)。
 
 ### 如何关闭 AI 记忆？
 

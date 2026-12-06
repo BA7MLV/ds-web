@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-react-CK9Q3ZQe.js";import{T as s}from"./vendor-lobehub-icons-DtNWB28m.js";import{dy as o}from"./ui-boot-WtF6u0vr.js";const l=({className:i,alt:r="SiliconFlow"})=>e.jsx("span",{className:o("inline-flex aspect-square shrink-0 items-center justify-center",i),role:"img","aria-label":r,children:e.jsx(s,{size:"100%","aria-hidden":"true"})});export{l as S};

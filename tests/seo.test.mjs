@@ -32,6 +32,8 @@ test('canonical URLs match clean document paths while preserving directory index
   assert.equal(getPageUrl('A-Q.md'), `${SITE_URL}A-Q`)
   assert.equal(getPageUrl('user-guide/index.md'), `${SITE_URL}user-guide/`)
   assert.equal(getPageUrl('user-guide/notes.md'), `${SITE_URL}user-guide/notes`)
+  assert.equal(getPageUrl('en/user-guide/index.md'), `${SITE_URL}en/user-guide/`)
+  assert.equal(getPageUrl('en/user-guide/quickstart.md'), `${SITE_URL}en/user-guide/quickstart`)
 })
 
 test('browser and social titles share the same page title and VitePress template rules', () => {
@@ -84,6 +86,21 @@ test('only translated page pairs advertise reciprocal hreflang links', () => {
     }
   }
 
+  const guideIndexAlternates = [
+    ['zh-CN', `${SITE_URL}user-guide/`], ['en-US', `${SITE_URL}en/user-guide/`], ['x-default', `${SITE_URL}user-guide/`]
+  ]
+  for (const relativePath of ['user-guide/index.md', 'en/user-guide/index.md']) {
+    const items = head(makePage({
+      relativePath,
+      title: relativePath === 'en/user-guide/index.md' ? 'User Guide' : '用户指南总览'
+    }))
+    assert.deepEqual(items.filter(([, attrs]) => attrs?.hreflang)
+      .map(([, attrs]) => [attrs.hreflang, attrs.href]), guideIndexAlternates)
+    assert.equal(findMeta(items, 'og:type'), 'website')
+    assert.ok(getGraph(items).some((entity) => entity['@type'] === 'CollectionPage'))
+    assert.ok(!getGraph(items).some((entity) => entity['@type'] === 'TechArticle'))
+  }
+
   const untranslated = head(makePage({ relativePath: 'user-guide/chat.md', title: 'AI 对话与会话管理' }))
   assert.ok(!untranslated.some(([, attrs]) => attrs?.hreflang))
   assert.equal(findMeta(untranslated, 'og:type'), 'article')
@@ -123,12 +140,35 @@ test('article graph connects real entities, dates and guide breadcrumbs without 
 test('non-article pages retain their semantic role instead of becoming technical articles', () => {
   for (const [relativePath, type] of [
     ['about.md', 'AboutPage'], ['support.md', 'ContactPage'],
-    ['download.md', 'WebPage'], ['user-guide/index.md', 'CollectionPage']
+    ['download.md', 'WebPage'], ['user-guide/index.md', 'CollectionPage'],
+    ['en/user-guide/index.md', 'CollectionPage']
   ]) {
     const graph = getGraph(head(makePage({ relativePath })))
     assert.ok(graph.some((entity) => entity['@type'] === type))
     assert.ok(!graph.some((entity) => entity['@type'] === 'TechArticle'))
   }
+})
+
+test('english user guide chapters emit TechArticle and English User Guide breadcrumbs', () => {
+  const page = makePage({
+    relativePath: 'en/user-guide/quickstart.md',
+    title: '01 · Quickstart & Three-Minute Workflows',
+    frontmatter: { description: 'Go from a fresh install to a working study loop in minutes.' }
+  })
+  const items = head(page)
+  const graph = getGraph(items)
+  assert.equal(findMeta(items, 'og:type'), 'article')
+  assert.equal(findMeta(items, 'og:locale'), 'en_US')
+  assert.ok(graph.some((entity) => entity['@type'] === 'TechArticle'))
+  const breadcrumb = graph.find((entity) => entity['@type'] === 'BreadcrumbList')
+  assert.deepEqual(
+    breadcrumb.itemListElement.map(({ name, position, item }) => [name, position, item]),
+    [
+      ['Home', 1, `${SITE_URL}en/`],
+      ['User Guide', 2, `${SITE_URL}en/user-guide/`],
+      ['01 · Quickstart & Three-Minute Workflows', 3, `${SITE_URL}en/user-guide/quickstart`]
+    ]
+  )
 })
 
 test('metadata regeneration is idempotent and preserves unrelated page head entries', () => {

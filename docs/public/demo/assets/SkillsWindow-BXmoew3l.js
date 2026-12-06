@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-CK9Q3ZQe.js";import t from"./SkillsAppWindow-BKfUTfnm.js";import{NotificationContainer as r}from"./NotificationContainer-CQfCOQq1.js";const p=i=>o.jsxs(o.Fragment,{children:[o.jsx(t,{...i}),o.jsx(r,{})]});export{p as default};

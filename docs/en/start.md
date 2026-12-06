@@ -17,9 +17,9 @@ Download the installer for your platform from [GitHub Releases](https://github.c
 | Windows | `.exe` installer | x64 desktop installer |
 | Linux | `.AppImage` or `.deb` (x86_64) | Electron-based in v0.20; no WebKitGTK required |
 | Android | `.apk` (ARM64) | Native mobile app with one-handed drawer navigation |
-| Web / iOS / iPadOS | Self-hosted WebUI & PWA | Requires `Node.js 24+`; installable to phone/tablet home screen — see [WebUI & PWA Self-Hosting](/user-guide/webui-pwa) (Chinese) |
+| Web / iOS / iPadOS | Self-hosted WebUI & PWA | Requires `Node.js 24+`; installable to phone/tablet home screen — see [Backups, Sync, Mobile & WebUI/PWA](/en/user-guide/sync-backup-mobile-webui) |
 
-> **macOS says the app is "damaged and can't be opened"?** Official releases are signed and notarized by Apple. If you are running an unnotarized preview or self-built package, clear the quarantine flag in Terminal and reopen the app:
+> **macOS says the app is "damaged and can't be opened"?** This is macOS Gatekeeper quarantining an unnotarized or ad-hoc signed build. Clear the quarantine flag in Terminal and reopen the app:
 >
 > ```bash
 > sudo xattr -r -d com.apple.quarantine "/Applications/Deep Student.app"
@@ -53,6 +53,7 @@ DeepStudent does not bundle a hosted cloud model; you bring your own API key or 
 | Your setup | Recommended path | How to configure |
 |---|---|---|
 | Already have an API key | **One-Click API Key Auto-Setup** | Paste your key at the top of **Settings → Model Providers** (or the welcome dialog) to auto-detect the provider and fill major capability slots |
+| Already use local AI tools | **One-Click Config Import** | Auto-scan or paste existing configs from **CC Switch** (including `ccswitch://` deep links), **Magpie**, **OpenCode**, **Claude Code**, or **Codex** in the welcome dialog or **Settings → Model Providers** |
 | Want fully local, zero-cost AI | **Local models (Ollama / vLLM / llama.cpp)** | Click **Add Provider**, choose Ollama (default `http://localhost:11434/v1`) or a generic adapter, and check **No API Key Required** |
 | Want fine-grained model control | **Manual per-feature assignment** | Save keys for any preset or custom provider, then assign specific models under **Settings → Model Assignment** |
 
@@ -63,7 +64,7 @@ DeepStudent does not bundle a hosted cloud model; you bring your own API key or 
 
 ## Step 2: Import Your First Study Material
 
-1. Open **Files** (`资源库`) from the Dock.
+1. Open **Files** from the Dock.
 2. Drag a **PDF**, **Word (`.docx`)**, **EPUB**, or **Markdown** file straight into the window — or click **New → Import...** in the toolbar.
 3. DeepStudent automatically queues indexing (text extraction → chunking → embeddings). Once the status in **Knowledge Index** shows indexed, the Study Agent can search and cite the document across conversations.
 
@@ -87,7 +88,7 @@ Ask the Study Agent to turn your materials into active study tools that land dir
 ### Optional: Web Search & Android Quick Tips
 
 - **Web Search**: Built-in **Bing RSS** works out of the box with no configuration. For richer results, switch under **Settings → Web Search** to any of 9 supported engines (including Google CSE, SerpAPI, Tavily, Brave, SearXNG, Zhipu AI Search, Bocha AI Search, or DeepSeek Official Search).
-- **Android Navigation**: The Android app follows the same workflow with a one-handed drawer — swipe from the left edge (or tap the menu button) to access conversations at the top and the 4×2 app launcher below. In Chat, **`+` → Add File** also includes **Camera** to snap textbook pages or exam questions directly. See the [Mobile Guide](/user-guide/mobile) (Chinese).
+- **Android Navigation**: The Android app follows the same workflow with a one-handed drawer — swipe from the left edge (or tap the menu button) to access conversations at the top and the 4×2 app launcher below. In Chat, **`+` → Add File** also includes **Camera** to snap textbook pages or exam questions directly. See [Backups, Sync, Mobile & WebUI/PWA](/en/user-guide/sync-backup-mobile-webui).
 
 ## Data, Privacy & Safety
 
@@ -103,17 +104,25 @@ Ask the Study Agent to turn your materials into active study tools that land dir
 
 - **Local-First & Encrypted Keys**: Study materials, notes, chats, and search indexes live on your machine by default. API keys are protected with OS secure storage or **AES-256-GCM** encryption. AI requests are sent only to the model providers you configure; cloud sync (WebDAV / S3 / experimental FTP) is off by default, and AI memory can be toggled off anytime in **Settings → Memory**.
 - **Execution Permission Tiers**: Click **`+` → Mode** in Chat to switch among four permission tiers (**Cautious**, **Relaxed**, **Full Access**, **Dangerous Full Access**). The default **Relaxed** tier runs everyday reads smoothly while showing an approval card before high-risk changes.
-- **Automatic Local Backups**: Open **Settings → Data & System → Data Governance → Backup** to run a full backup and enable automatic local backups before making major changes or switching devices.
+- **Automatic Local Backups**: Open **Settings → Data Governance & Sync → Backup** to run a full backup and enable automatic local backups before making major changes or switching devices.
 - **Safe Mode Recovery**: User plugins run in-process, so only install trusted plugins. If a plugin ever prevents startup, launch with `--safe-mode` (or use the automatic recovery prompt after repeated startup failures) to disable third-party plugins cleanly.
 
 ## Next Steps
 
 - **Download & Updates**: [GitHub Releases](https://github.com/helixnow/deep-student/releases/latest)
 - **Community & Help**: [GitHub Discussions](https://github.com/helixnow/deep-student/discussions)
-- **Full Documentation (Simplified Chinese)**:
-  - [User Guide Overview](/user-guide/)
-  - [Study Desktop](/user-guide/workbench)
-  - [Models & Providers](/user-guide/models)
-  - [AI Plugin Workshop](/user-guide/plugin-workshop)
-  - [WebUI & PWA Self-Hosting](/user-guide/webui-pwa)
-  - [Architecture & Developers](/developers)
+- **English User Guide**:
+  - [User Guide Overview](/en/user-guide/)
+  - [01 · Quickstart & Three-Minute Workflows](/en/user-guide/quickstart)
+  - [02 · AI Chat, Study Spaces & Memory v2](/en/user-guide/chat-and-memory-v2)
+  - [03 · PDF Reading, Notes, Lectures & Translation](/en/user-guide/pdf-notes-media-study-loop)
+  - [04 · Flashcards, FSRS-6, Exam Sprint & Question Sets](/en/user-guide/flashcards-exams-fsrs)
+  - [05 · Plugins v2, Study Packs & Safe Mode Rescue](/en/user-guide/plugins-v2-and-safe-mode)
+  - [06 · Backups, Cloud Sync, Mobile & WebUI / PWA](/en/user-guide/sync-backup-mobile-webui)
+- **Full 21-Chapter Reference Edition (Simplified Chinese)**:
+  - [User Guide Overview (ZH)](/user-guide/)
+  - [Study Desktop (ZH)](/user-guide/workbench)
+  - [Models & Providers (ZH)](/user-guide/models)
+  - [AI Plugin Workshop (ZH)](/user-guide/plugin-workshop)
+  - [WebUI & PWA Self-Hosting (ZH)](/user-guide/webui-pwa)
+  - [Architecture & Developers (ZH)](/developers)

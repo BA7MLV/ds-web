@@ -1,0 +1,1 @@
+import{f as u}from"./vendor-react-CK9Q3ZQe.js";import{p as t}from"./pageLifecycleTracker-sEuCEx_v.js";function c(o,r){u.useEffect(()=>(t.log(o,r,"mount"),()=>{t.log(o,r,"unmount")}),[o,r])}export{c as u};

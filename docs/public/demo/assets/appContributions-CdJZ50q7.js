@@ -1,0 +1,1 @@
+import{e0 as n}from"./ui-boot-WtF6u0vr.js";import{appRegistry as t}from"./appRegistry-i2F00zBb.js";const o=n("workbench.apps",r=>(t.register(r),()=>{t.unregister(r.typeId,r)}));function p(r){o.announce(r)}export{p as c,o as w};

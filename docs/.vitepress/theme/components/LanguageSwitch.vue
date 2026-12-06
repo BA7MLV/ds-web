@@ -120,11 +120,15 @@ const TRANSLATED_ROUTE_MAP = {
   '/en/': { root: '/', en: '/en/' },
   '/start': { root: '/start', en: '/en/start' },
   '/en/start': { root: '/start', en: '/en/start' },
+  '/user-guide/': { root: '/user-guide/', en: '/en/user-guide/' },
+  '/en/user-guide/': { root: '/user-guide/', en: '/en/user-guide/' },
 }
 
 const normalizeRoutePath = (p) => {
   const clean = (p || '/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')
   if (clean === '/en') return '/en/'
+  if (clean === '/user-guide' || clean === '/user-guide/') return '/user-guide/'
+  if (clean === '/en/user-guide' || clean === '/en/user-guide/') return '/en/user-guide/'
   if (clean !== '/' && clean !== '/en/' && clean.endsWith('/')) return clean.slice(0, -1)
   return clean || '/'
 }

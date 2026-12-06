@@ -68,8 +68,8 @@ function buildScenes(lang) {
       scene: 'demo-anki-cards',
       viewport: { width: 940, height: 1000 },
       prepare: (page) => prepareAnki(page, lang),
-      anchor: { text: en ? '5 cards' : '共 5 张卡片' },
-      offset: { x: -14, y: -241 }
+      anchor: { selector: '.chat-v2-anki-cards-block' },
+      offset: { x: -12, y: en ? -140 : -60 }
     },
     {
       name: 'review',
@@ -77,7 +77,7 @@ function buildScenes(lang) {
       ready: { text: en ? 'Weekly Study Dashboard' : '本周学习看板' },
       init: unlockViews,
       prepare: (page) => prepareReview(page, lang),
-      viewport: { width: 920, height: 470 },
+      viewport: { width: 864, height: 470 },
       anchor: { text: en ? 'third order' : '保留到三阶', center: true },
       offset: { x: 0, y: 0 }
     },
@@ -110,7 +110,7 @@ function buildScenes(lang) {
       ready: { text: en ? 'Weekly Study Dashboard' : '本周学习看板' },
       init: unlockViews,
       prepare: (page) => prepareToday(page, lang),
-      viewport: { width: 920, height: 640 },
+      viewport: { width: 860, height: 640 },
       anchor: { selector: '.wb-fc-today' },
       offset: { x: 4, y: 4 }
     }
@@ -201,12 +201,16 @@ async function prepareMindmap(page, lang) {
 async function prepareAnki(page, lang) {
   await page.evaluate(() => {
     const cards = [...document.querySelectorAll('.card-3d')]
+    if (cards.length <= 1) return
     const z = (el) => Number(getComputedStyle(el).zIndex) || 0
     const front = cards.reduce((top, card) => (z(card) > z(top) ? card : top), cards[0])
     for (const card of cards) if (card !== front) card.style.visibility = 'hidden'
   })
   const collapseName = lang === 'en' ? /Hide details|Collapse/i : '收起详情'
-  await page.getByRole('button', { name: collapseName }).first().click()
+  const btn = page.getByRole('button', { name: collapseName }).first()
+  if ((await btn.count()) > 0 && (await btn.isVisible())) {
+    await btn.click()
+  }
 }
 
 async function prepareWorkbench(page) {

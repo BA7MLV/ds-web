@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-11-21T09:50:18.568Z",
-  "dist": "/Users/heli/code/ds-web/docs/.vitepress/dist",
+  "generatedAt": "2026-12-06T03:25:50.492Z",
+  "dist": "/Users/heli/der/deep-student/.internal/ds-web/docs/.vitepress/dist",
   "site": "https://deepstudent.cn/",
-  "passed": true,
+  "passed": false,
   "counts": {
-    "htmlPages": 36,
-    "indexablePages": 35,
-    "sitemapUrls": 35,
-    "internalLinks": 2260,
+    "htmlPages": 43,
+    "indexablePages": 42,
+    "sitemapUrls": 42,
+    "internalLinks": 2608,
     "machineFiles": 37
   },
   "homepage": {
     "scope": "Homepage head declarations only; icons excluded; dynamic imports, iframe and CSS imports are not included.",
     "initialLocalResourceCount": 6,
     "initialJavaScriptCount": 4,
-    "rawBytes": 545030,
-    "gzipBytes": 154414,
-    "brotliBytes": 131299,
+    "rawBytes": 545778,
+    "gzipBytes": 154620,
+    "brotliBytes": 131511,
     "largestInitialResources": [
       {
-        "url": "https://deepstudent.cn/assets/chunks/theme.6jIuLxrZ.js",
+        "url": "https://deepstudent.cn/assets/chunks/theme.DUka2Kas.js",
         "kind": "modulepreload",
         "critical": true,
         "local": true,
-        "rawBytes": 190056,
-        "gzipBytes": 66189,
-        "brotliBytes": 54897
+        "rawBytes": 190749,
+        "gzipBytes": 66364,
+        "brotliBytes": 55060
       },
       {
         "url": "https://deepstudent.cn/assets/chunks/framework.DW1Qwr0A.js",
@@ -37,13 +37,13 @@
         "brotliBytes": 38652
       },
       {
-        "url": "https://deepstudent.cn/assets/style.EAAuzUAs.css",
+        "url": "https://deepstudent.cn/assets/style.BkEa62d1.css",
         "kind": "stylesheet",
         "critical": true,
         "local": true,
-        "rawBytes": 239051,
-        "gzipBytes": 42485,
-        "brotliBytes": 35434
+        "rawBytes": 239106,
+        "gzipBytes": 42517,
+        "brotliBytes": 35483
       },
       {
         "url": "https://deepstudent.cn/assets/index.md.CbVxP8kR.lean.js",
@@ -55,12 +55,12 @@
         "brotliBytes": 1194
       },
       {
-        "url": "https://deepstudent.cn/assets/app.qVl19gNA.js",
+        "url": "https://deepstudent.cn/assets/app.D09Tw4Lo.js",
         "kind": "script",
         "critical": true,
         "local": true,
         "rawBytes": 1352,
-        "gzipBytes": 734,
+        "gzipBytes": 733,
         "brotliBytes": 648
       },
       {
@@ -96,6 +96,77 @@
     "externalHeadResources": [],
     "missingLocalResources": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/chat.html",
+      "detail": "/user-guide/models#本地编程-cli-配置桌面端"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/chat.html",
+      "detail": "/user-guide/research-memory#规则作用域学习空间隔离与项目目录的区别"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/data-sync.html",
+      "detail": "#云端目录的加密标记与密码不一致解锁"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/index.html",
+      "detail": "/start#3-分钟考前冲刺"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/index.html",
+      "detail": "/start#3-分钟精读-40-页论文"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/index.html",
+      "detail": "/start#1-分钟安全模式自救"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/models.html",
+      "detail": "/user-guide/chat#本地编程-cli-与多工具协同桌面端"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/models.html",
+      "detail": "/user-guide/research-memory#调研前的准备配置搜索引擎"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/plugin-workshop.html",
+      "detail": "/user-guide/skills-mcp#功能概览技能mcp-与插件怎么选"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/research-memory.html",
+      "detail": "/user-guide/chat#查看并修正记忆内核归因胶囊每条回答透明可追溯"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/skills-mcp.html",
+      "detail": "/user-guide/plugin-workshop#三层扩展体系从零代码学习包到完整插件"
+    },
+    {
+      "code": "broken-anchor",
+      "file": "user-guide/skills-mcp.html",
+      "detail": "/user-guide/chat#本地编程-cli-与多工具协同桌面端"
+    },
+    {
+      "code": "source-component-leak",
+      "file": "llms-full.txt",
+      "detail": "{{FrontSide}}"
+    },
+    {
+      "code": "source-component-leak",
+      "file": "user-guide/anki.md",
+      "detail": "{{FrontSide}}"
+    }
+  ],
   "warnings": []
 }

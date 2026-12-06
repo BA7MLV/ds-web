@@ -1,0 +1,1 @@
+import{f as t}from"./vendor-react-CK9Q3ZQe.js";import{E as r}from"./workbenchBus-A0tGCTQq.js";const a=({workbenchActive:e})=>(t.useLayoutEffect(()=>(r.setEnabled(!!e),()=>r.setEnabled(!1)),[e]),null);export{a as AgentBridge};

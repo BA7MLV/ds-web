@@ -18,9 +18,11 @@ const DEFAULT_DESCRIPTION = {
 const LANDING_PATHS = new Set(['index.md', 'en/index.md'])
 const TRANSLATED_PAIRS = [
   { zh: 'index.md', en: 'en/index.md' },
-  { zh: 'start.md', en: 'en/start.md' }
+  { zh: 'start.md', en: 'en/start.md' },
+  { zh: 'user-guide/index.md', en: 'en/user-guide/index.md' }
 ]
 const GUIDE_INDEX = 'user-guide/index.md'
+const EN_GUIDE_INDEX = 'en/user-guide/index.md'
 
 /** Keep canonical URLs aligned with VitePress cleanUrls and directory index routes. */
 export function getPageUrl(relativePath) {
@@ -75,7 +77,8 @@ function isTechnicalArticle(relativePath) {
   return relativePath === 'start.md' ||
     relativePath === 'en/start.md' ||
     relativePath === 'developers.md' ||
-    relativePath.startsWith('user-guide/') && relativePath !== GUIDE_INDEX
+    relativePath.startsWith('user-guide/') && relativePath !== GUIDE_INDEX ||
+    relativePath.startsWith('en/user-guide/') && relativePath !== EN_GUIDE_INDEX
 }
 
 function getBreadcrumbs(pageData, pageUrl, locale) {
@@ -83,6 +86,8 @@ function getBreadcrumbs(pageData, pageUrl, locale) {
   const relativePath = pageData.relativePath
   if (relativePath.startsWith('user-guide/') && relativePath !== GUIDE_INDEX) {
     paths.push({ name: '用户指南', item: getPageUrl(GUIDE_INDEX) })
+  } else if (relativePath.startsWith('en/user-guide/') && relativePath !== EN_GUIDE_INDEX) {
+    paths.push({ name: 'User Guide', item: getPageUrl(EN_GUIDE_INDEX) })
   }
   paths.push({ name: pageData.title || SITE_NAME, item: pageUrl })
   return {
@@ -102,7 +107,8 @@ function createGraph(pageData, { pageUrl, pageTitle, description, locale, isLand
   const pageType = {
     'about.md': 'AboutPage',
     'support.md': 'ContactPage',
-    [GUIDE_INDEX]: 'CollectionPage'
+    [GUIDE_INDEX]: 'CollectionPage',
+    [EN_GUIDE_INDEX]: 'CollectionPage'
   }[pageData.relativePath] || 'WebPage'
   const modifiedDate = getModifiedDate(pageData.lastUpdated)
   const graph = [

@@ -2,17 +2,17 @@
 
 > DeepStudent（深学助手）是免费开源、以本地存储为默认方式的 AI 学习工作台。它的学习 Agent 可直接操作学习桌面上的各个应用，把资料问答、生成式 UI、笔记、思维导图、音视频学习、题目练习、FSRS-6 闪卡复习、翻译、作文批改与 AI 插件工坊放在同一个应用中。以下是官方说明、开发者文档与使用指南的规范链接。
 
-DeepStudent is an open-source, local-first AI study workspace built on Electron 45, Capacitor 8.6, WebUI/PWA, and a Cordis 4 plugin architecture, licensed under AGPL-3.0. The homepage (`/en/`) and Quick Start (`/en/start`) are available in English as well as Simplified Chinese; the remaining user guides are currently in Simplified Chinese.
+DeepStudent is an open-source, local-first AI study workspace built on Electron 45, Capacitor 8.6, WebUI/PWA, and a Cordis 4 plugin architecture, licensed under AGPL-3.0. The homepage (`/en/`), Quick Start (`/en/start`), and the 6-chapter English User Guide (`/en/user-guide/`) are available in English; the full 21-chapter reference edition is in Simplified Chinese.
 
 ## 产品与使用边界
 
 - 学习资料、笔记、聊天记录与索引默认存储在用户设备上。本地优先不等于所有功能离线：AI 请求会将所需内容发送给用户配置的模型服务；外部搜索、MCP 工具与主动开启的云同步也可能涉及外部服务。
-- 软件免费开源；AI 模型服务需自行配置 API 密钥，服务商可能单独收费（内置 15 家预置供应商、自定义接口与免密钥本地模型，首次启动支持一键 API Key 自动配置）。模型选择与配置见[快速上手](https://deepstudent.cn/start)和[模型与供应商配置](https://deepstudent.cn/user-guide/models)。
+- 软件免费开源；AI 模型服务需自行配置 API 密钥，服务商可能单独收费（内置 15 家预置供应商、自定义接口、免密钥本地模型，首次启动支持一键 API Key 自动配置及从 CC Switch / Magpie / OpenCode / Claude Code / Codex 导入配置；桌面端还支持原生调用本地编程 CLI）。模型选择与配置见[快速上手](https://deepstudent.cn/start)和[模型与供应商配置](https://deepstudent.cn/user-guide/models)。
 - 项目支持 macOS、Windows、Linux（AppImage / deb）、Android，并支持通过 Node.js 自托管 WebUI & PWA 在浏览器或手机主屏幕使用。各版本实际提供的安装包以[下载页](https://deepstudent.cn/download)及 [GitHub Releases](https://github.com/helixnow/deep-student/releases) 为准；iOS 需自行使用 Xcode + Capacitor 构建。
 - 资料问答需要导入资料并完成索引；扫描 PDF 还需要 OCR 配置。AI 回答和引用应与原始资料核对。
 - Anki 同步需运行本机 Anki 并安装 AnkiConnect，也可导出 APKG 手动导入。
-- WebDAV / S3 / FTP 云同步为实验性能力（Sync V5 引擎；桌面端与桌面浏览器访问的自托管 WebUI 支持 WebDAV / S3 / 实验性 FTP，Android 原生端仅支持 WebDAV），使用前应备份数据，详见[数据管理与云同步](https://deepstudent.cn/user-guide/data-sync)。
-- AI 插件工坊支持 `.dstuplugin` 热加载扩展，用户插件运行在同进程环境中，应仅安装可信来源的插件；异常时可通过 `--safe-mode` 或连续启动失败自动恢复弹窗禁用插件，详见[AI 插件工坊与插件管理](https://deepstudent.cn/user-guide/plugin-workshop)。
+- WebDAV / S3 / FTP 云同步为实验性能力（Sync V5 引擎；桌面端与桌面浏览器访问的自托管 WebUI 支持 WebDAV / S3 / 实验性 FTP，Android 原生端仅支持 WebDAV），每次备份恢复前均自动创建安全快照，使用前仍建议先导出备份，详见[数据管理与云同步](https://deepstudent.cn/user-guide/data-sync)。
+- Plugin v2 支持零代码 `.dspack` 学习包与 AI 插件工坊 `.dstuplugin` 热加载扩展；用户代码插件运行在同进程环境中，应仅安装可信来源，异常时可通过 `--safe-mode` 或连续启动失败自动恢复弹窗禁用插件，详见[AI 插件工坊与插件管理](https://deepstudent.cn/user-guide/plugin-workshop)。
 
 ## 入门与帮助
 
@@ -20,7 +20,7 @@ DeepStudent is an open-source, local-first AI study workspace built on Electron 
 - [下载与安装](https://deepstudent.cn/download)：当前版本的安装包、下载渠道、WebUI/PWA 自托管入口与系统要求。
 - [快速上手](https://deepstudent.cn/start)：首次启动一键配置、模型服务、API 密钥与第一次资料问答。
 - [English Quick Start](https://deepstudent.cn/en/start)：Installation, one-click API key / Ollama setup, and first study workflow in English.
-- [学习桌面](https://deepstudent.cn/user-guide/workbench)：桌面端默认的窗口化界面，16+1 应用、Dock、窗口平铺、状态栏、快捷键与退回经典布局。
+- [学习桌面](https://deepstudent.cn/user-guide/workbench)：桌面端默认的窗口化界面，收纳 12 个原生学习应用（16 个常用启动入口）、Dock、窗口平铺、状态栏、快捷键与退回经典布局。
 - [用户指南总览](https://deepstudent.cn/user-guide/)：全部功能指南与推荐阅读顺序。
 - [常见问题](https://deepstudent.cn/A-Q)：安装更新、`0.11.x → 0.20.x` 迁移、安全模式恢复、模型连接、资料检索、Anki 制卡与数据隐私。
 - [架构与开发者文档](https://deepstudent.cn/developers)：Electron 45 / Capacitor 8.6 / WebUI & PWA / Cordis 4 双内核插件架构、本地开发构建命令与主仓库技术文档索引。
@@ -44,17 +44,27 @@ DeepStudent is an open-source, local-first AI study workspace built on Electron 
 - [Anki 制卡与模板](https://deepstudent.cn/user-guide/anki)：对话制卡、闪卡制卡任务看板、`bare_latex` 公式质检、KaTeX 模板编辑器、导出 APKG 与 AnkiConnect 同步。
 - [闪卡复习](https://deepstudent.cn/user-guide/flashcards)：应用内 FSRS-6 间隔重复（桌面端含隔离的 FSRS-7 试跑脚本）、今日冲刺、记忆曲线、卡片库（新建、导入导出 `.apkg` 保留进度）与统计。
 - [模型与供应商配置](https://deepstudent.cn/user-guide/models)：15 家预置供应商（含 DeepSeek 官方应用 API）、一键 API Key 自动配置、自建接口与本地模型（Ollama 等免 API 密钥）、模型分配与嵌入维度。
-- [技能与 MCP 扩展](https://deepstudent.cn/user-guide/skills-mcp)：58 个内置技能、技能激活与自定义、技能市场、MCP 服务器接入。
+- [技能与 MCP 扩展](https://deepstudent.cn/user-guide/skills-mcp)：59 个内置技能、技能激活与自定义、技能市场、MCP 服务器接入。
 - [数据管理与云同步](https://deepstudent.cn/user-guide/data-sync)：本地备份与恢复、Sync V5 实验性云同步（桌面与桌面 WebUI 支持 WebDAV / S3 / 实验性 FTP，Android 仅 WebDAV）、隐私控制与审计。
 - [AI 插件工坊与插件管理](https://deepstudent.cn/user-guide/plugin-workshop)：与学习 Agent 协作创建和调试 `.dstuplugin` 扩展、热加载管理、更新前兼容性预检与 `--safe-mode` 安全模式恢复。
 - [移动端指南](https://deepstudent.cn/user-guide/mobile)：Android（Capacitor 8.6）移动端导航、手势与返回键、桌面与移动功能对照。
 - [WebUI 与 PWA 自托管](https://deepstudent.cn/user-guide/webui-pwa)：使用 Node.js 24+ 自托管 Web 服务、访问认证、反向代理配置与浏览器 / 手机主屏幕 PWA 安装。
 
+## English User Guide
+
+- [User Guide Overview](https://deepstudent.cn/en/user-guide/)：A practical, jargon-free handbook for learners using DeepStudent v0.20.22 across Desktop (Windows / macOS / Linux), Android, and self-hosted WebUI / PWA.
+- [01 · Quickstart & 3-Min Workflows](https://deepstudent.cn/en/user-guide/quickstart)：Go from a fresh install to a working study loop in minutes — whether you are cramming for next week's exam, reading a dense 40-page paper, or rescuing your…
+- [02 · AI Chat, Study Spaces & Memory v2](https://deepstudent.cn/en/user-guide/chat-and-memory-v2)：DeepStudent's chat is built around your actual study materials — and with Memory v2, your AI remembers how you like to be taught, tracks your real weak spots…
+- [03 · PDF, Notes, Lectures & Translation](https://deepstudent.cn/en/user-guide/pdf-notes-media-study-loop)：Reading papers, writing structured notes, watching recorded lectures, and translating dense passages all live in one connected loop — every highlight, note…
+- [04 · Flashcards, FSRS-6 & Question Sets](https://deepstudent.cn/en/user-guide/flashcards-exams-fsrs)：Remember what you learn with minimal daily effort: DeepStudent combines FSRS-6 spaced repetition, a unified pre-exam sprint queue, instant search across…
+- [05 · Plugins v2, Study Packs & Safe Mode](https://deepstudent.cn/en/user-guide/plugins-v2-and-safe-mode)：Extend DeepStudent without writing a line of code — install shareable .dspack Study Packs, ask AI Plugin Workshop to build and refine custom study tools for…
+- [06 · Backups, Sync, Mobile & WebUI/PWA](https://deepstudent.cn/en/user-guide/sync-backup-mobile-webui)：Your study library lives locally on your device first — and when you want safety snapshots, multi-device sync, phone review, or browser access from any…
+
 ## 规范来源与机器可读版本
 
 - [中文首页](https://deepstudent.cn/)与 [English homepage](https://deepstudent.cn/en/)：产品落地页。
-- [完整 Markdown 文档](https://deepstudent.cn/llms-full.txt)：用户指南的合并版本。
+- [完整 Markdown 文档](https://deepstudent.cn/llms-full.txt)：简体中文用户指南与核心文档的合并版本（英文指南请访问上方对应 HTML 链接或主仓库 `docs/user-guide/en/`）。
 - [网站地图](https://deepstudent.cn/sitemap.xml)：可索引页面列表。
 - [主项目仓库](https://github.com/helixnow/deep-student)、[网站仓库](https://github.com/BA7MLV/ds-web)与[许可证](https://github.com/helixnow/deep-student/blob/main/LICENSE)。
 
-引用产品细节时，请优先引用上面的具体文档页，而非只引用首页。文档页还提供同路径的 `.md` 版本，例如 https://deepstudent.cn/start.md；合并文档便于读取，面向读者的引用请使用不带扩展名的规范网页链接。安装包、版本号和发布时间以下载页与 Releases 为准。本站仅首页与快速上手（`/en/` 与 `/en/start`）提供英文版，其余用户指南目前为简体中文，不要据此推断其他页面也有英文译文。
+引用产品细节时，请优先引用上面的具体文档页，而非只引用首页。`llms-full.txt` 与同路径的 `.md` 版本（例如 https://deepstudent.cn/start.md）目前覆盖简体中文文档；英文指南请访问上方对应 HTML 链接或主仓库 `docs/user-guide/en/`。合并文档便于读取，面向读者的引用请使用不带扩展名的规范网页链接。安装包、版本号和发布时间以下载页与 Releases 为准。本站首页（`/en/`）、快速上手（`/en/start`）及 6 章英文用户指南（`/en/user-guide/`）提供英文版，完整 21 章参考文档目前为简体中文，不要据此推断其他中文页面也有一对一英文译文。

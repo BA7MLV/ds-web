@@ -1,9 +1,9 @@
 {
-  "source": "http://127.0.0.1:49674",
-  "version": "v0.20.12",
-  "commit": "0e6961eb7ff7c79aa1c06e19e88c33556033cb2c",
-  "builtAt": "2026-11-28T02:45:47.155Z",
-  "signature": "6fb46ae46d8074dee12fb8bb581931cf90d26bc1e5d68836a3fd4c2d7b03ee55",
+  "source": "/Users/heli/der/deep-student/dist-demo",
+  "version": "v0.20.22",
+  "commit": "e184a63d5ed0bdcf06dc5f8b3ed1a8abbab88243",
+  "builtAt": "2026-12-06T03:45:41.075Z",
+  "signature": "6ac93a1b1ecd41649927f58f267cba7a2e51e6d0bd91b739ce567bda4489eeef",
   "apps": [
     {
       "id": "chat",
@@ -123,8 +123,8 @@
       "posters": []
     }
   ],
-  "pinned": "v0.20.12 (0e6961eb7) local build",
-  "syncedAt": "2026-11-28T02:45:47.608Z",
-  "files": 1096,
-  "bytes": 63230124
+  "pinned": "v0.20.22 (e184a63d) local build",
+  "syncedAt": "2026-12-06T03:46:53.223Z",
+  "files": 1045,
+  "bytes": 64486107
 }
